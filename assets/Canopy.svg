@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="forest" x1="0" y1="0" x2=".4" y2="1">
+      <stop stop-color="#31c7a4"/><stop offset=".5" stop-color="#009380"/><stop offset="1" stop-color="#005858"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#c9ffef"/><stop offset="1" stop-color="#006b60"/></linearGradient>
+    <linearGradient id="leaf" x1=".4" y1="0" x2=".65" y2="1"><stop stop-color="#effffb"/><stop offset="1" stop-color="#72f3cf"/></linearGradient>
+    <filter id="s"><feDropShadow dx="0" dy="19" stdDeviation="19" flood-color="#012d2e" flood-opacity=".32"/></filter>
+  </defs>
+  <rect x="88" y="83" width="848" height="848" rx="194" fill="url(#forest)" filter="url(#s)" stroke="url(#edge)" stroke-width="6"/>
+  <g filter="url(#s)">
+    <path d="M476 234q36-49 72 0l129 172q25 38-22 38H369q-47 0-22-38Z" fill="#f4fffb"/>
+    <path d="M353 482h318q23 0 39 20l65 84q26 36-21 36H270q-47 0-21-36l65-84q16-20 39-20Z" fill="url(#leaf)"/>
+    <rect x="244" y="661" width="536" height="124" rx="42" fill="url(#leaf)"/>
+    <rect x="301" y="711" width="216" height="25" rx="12" fill="#087e70"/>
+    <circle cx="704" cy="723" r="23" fill="#008977"/>
+  </g>
+</svg>

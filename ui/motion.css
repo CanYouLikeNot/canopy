@@ -1,0 +1,149 @@
+/* Short transitions finish at rest. No timers, looping meters or
+   decorative animation when the Mac asks for reduced motion. */
+.grid-row[aria-expanded='true'] .disclose svg,
+.process-row[aria-expanded='true'] .resource-caret svg {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar .nav-item,
+  .sidebar .drive-btn,
+  .shell .button,
+  .shell .iconBtn,
+  .shell .filter-chip,
+  .shell .segmented button,
+  .shell .tabs button {
+    transition:
+      background-color 125ms ease,
+      color 125ms ease,
+      box-shadow 140ms ease,
+      transform 110ms ease;
+  }
+  .shell .button:active:not(:disabled),
+  .shell .iconBtn:active:not(:disabled) {
+    transform: scale(0.972);
+  }
+  .disclose svg,
+  .resource-caret svg {
+    transition: transform 165ms cubic-bezier(0.21, 0.79, 0.3, 1);
+  }
+  .process-row,
+  .grid-row {
+    transition:
+      background-color 115ms ease,
+      box-shadow 115ms ease;
+  }
+  .capacity-grid .capacity,
+  .resource-cards button.resource-card {
+    animation: canopy-enter 235ms cubic-bezier(0.22, 0.75, 0.35, 1) backwards;
+    transition:
+      border-color 170ms ease,
+      box-shadow 170ms ease,
+      background-color 170ms ease;
+  }
+  .capacity-grid .capacity:nth-child(2),
+  .resource-cards .resource-card:nth-child(2) {
+    animation-delay: 32ms;
+  }
+  .resource-cards .resource-card:nth-child(3) {
+    animation-delay: 55ms;
+  }
+  .resource-cards .resource-card:nth-child(4) {
+    animation-delay: 76ms;
+  }
+  .capacity-grid .capacity[aria-busy='false'] .usage-bar,
+  .drive-cap .usage-bar,
+  .graph-list .meter,
+  .ram-rank,
+  .physical-bar {
+    animation: canopy-reveal 360ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .usage-bar > span,
+  .meter > span {
+    transition: width 320ms cubic-bezier(0.21, 0.8, 0.32, 1);
+  }
+  .physical-bar i,
+  .ram-rank i {
+    transition: transform 235ms cubic-bezier(0.21, 0.8, 0.32, 1);
+  }
+  .process-row .ram-rank {
+    animation: none;
+  }
+  .process-detail,
+  .inspector {
+    animation: canopy-slide 195ms cubic-bezier(0.21, 0.8, 0.32, 1) both;
+  }
+  .resource-trace,
+  .map-tile,
+  .storage .legend,
+  .analysis-panel,
+  .insights,
+  .tree-panel .table-tools {
+    animation: canopy-fade 180ms ease-out;
+  }
+  dialog[open],
+  .popup,
+  .context-menu,
+  .toast,
+  .process-empty,
+  .stop-result {
+    animation: canopy-enter 150ms cubic-bezier(0.21, 0.8, 0.32, 1);
+  }
+  .resource-card .jump,
+  .drive-link > svg {
+    transition: transform 170ms ease-out;
+  }
+  .resource-card:hover .jump {
+    transform: translateX(2px);
+  }
+  .drive-link:hover > svg {
+    transform: translateY(-1px);
+  }
+  .monitor-state i {
+    animation: canopy-fade 260ms ease-out;
+  }
+}
+@keyframes canopy-enter {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes canopy-slide {
+  from {
+    opacity: 0.2;
+    translate: 12px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes canopy-fade {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes canopy-reveal {
+  from {
+    clip-path: inset(0 100% 0 0 round 6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell *,
+  .shell *::before,
+  .shell *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

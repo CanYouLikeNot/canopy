@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+out/
+coverage/
+test-results/
+.DS_Store
+*.sqlite*
+*.db
+*.log
+out-v2/
+__pycache__/
+
+out-v21/
+out-v22/

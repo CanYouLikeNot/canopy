@@ -1,0 +1,56 @@
+{
+  "name": "canopy-disk-space",
+  "productName": "Canopy 2",
+  "version": "2.2.0",
+  "description": "Local Mac storage and resource monitor with a Codex MCP",
+  "type": "module",
+  "main": "dist/main.cjs",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "package": "npm run build && node scripts/package.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
+    "test:mcp": "node tests/mcp.mjs && node tests/probe-growth.mjs --short",
+    "test:desktop": "node tests/desktop.mjs && node tests/desktop-v2.mjs",
+    "test:transfers": "node --import tsx tests/transfers.mjs",
+    "test:codex": "node scripts/check-codex.mjs",
+    "test:mounts": "node scripts/package.mjs --test && node --import tsx tests/mounts.mjs APFS --native && node --import tsx tests/mounts.mjs ExFAT --native",
+    "test:installed": "node scripts/check-installed.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "install:mac": "npm run package && python3 scripts/install-local.py --configure-codex",
+    "check": "npm run typecheck && npm run build && npm test && npm run test:bounds && npm run test:signals && npm run test:mcp && npm run test:cli && npm run test:desktop && npm run test:mac",
+    "format": "prettier --write 'core/**/*.ts' 'ui/**/*.{ts,tsx,css,html}' 'desktop/**/*.ts' 'tests/*.{ts,mjs}' 'scripts/*.mjs' package.json tsconfig.json",
+    "test:cli": "node --import tsx tests/cli.mjs",
+    "test:bounds": "mkdir -p build && /usr/bin/clang++ -O2 -std=c++20 -Wall -Wextra -Werror tests/bounds.cpp -lsqlite3 -o build/test-bounds && build/test-bounds",
+    "perf:compare": "node tests/perf-pairs.mjs",
+    "test:mac": "node scripts/package.mjs --test && node tests/native.mjs && node --import tsx tests/perf-expand.mjs && node tests/resource-window.mjs",
+    "test:signals": "/usr/bin/clang++ -std=c++20 -Wall -Wextra -Werror -O2 tests/stop.cpp build/stop.o -o build/test-process-controls && build/test-process-controls",
+    "perf:build": "mkdir -p build/performance && /usr/bin/clang++ -std=c++20 -O2 tests/measure.cpp -o build/performance/measure && npm run build && node scripts/package.mjs --test",
+    "perf:resources": "npm run perf:build && node tests/perf-resources.mjs",
+    "perf:mac": "npm run perf:build && node tests/perf-native.mjs"
+  },
+  "engines": {
+    "node": ">=22.16"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.8.2",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}

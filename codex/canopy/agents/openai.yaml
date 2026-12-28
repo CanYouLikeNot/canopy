@@ -1,0 +1,9 @@
+interface:
+  display_name: "Canopy 2.2"
+  short_description: "Inspect Mac memory, CPU, processes and storage"
+  icon_small: "./assets/canopy.svg"
+  icon_large: "./assets/canopy.png"
+  brand_color: "#087969"
+  default_prompt: "Use $canopy to show which apps use the most memory and what uses the most storage on my Mac."
+policy:
+  allow_implicit_invocation: true
