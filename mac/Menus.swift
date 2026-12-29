@@ -31,6 +31,10 @@ extension Canopy {
     }
     let main = group("Canopy")
     system(main, "About Canopy", "orderFrontStandardAboutPanel:")
+    #if !CANOPY_TEST
+      appUpdates.addMenu(to: main)
+    #endif
+    main.addItem(.separator())
     command(main, "Settings…", "settings", ",")
     main.addItem(.separator())
     system(main, "Hide Canopy", "hide:", "h")

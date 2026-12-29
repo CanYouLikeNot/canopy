@@ -10,11 +10,19 @@
 
 ## Get started
 
-1. Download **Canopy-2.2.0-mac-arm64.zip** from the release assets, unzip it and move **Canopy 2.2.app** to your Applications folder. Use an Apple silicon Mac with macOS 14 or later. The desktop ZIP includes Node. No account or separate runtime installation is required.
+1. Download **Canopy-2.2.1-mac-arm64.zip** from the release assets, unzip it and move **Canopy 2.2.app** to your Applications folder. Use an Apple silicon Mac with macOS 14 or later. The desktop ZIP includes Node. No account or separate runtime installation is required.
 2. Open **All drives** and start with a folder you know. Compare the folder totals with the largest files, then repeat the scan later to see changes.
 3. Open **Resource monitor** with ⌘8 to see what is using memory or CPU right now.
 
 The community build is ad hoc signed and has no Apple notarisation. macOS may block it. You can [build it yourself](docs/Development.md). The separate command-line and Codex tools are optional and use the source installer.
+
+### Updating Canopy
+
+**Coming from 2.2.0?** Install this ZIP once. Keep the name **Canopy 2.2.app**. From 2.2.1, choose **Canopy → Check for Updates…** or tick **Check for Updates Automatically** for a daily check when the app is active and idle. Checks are opt-in. You decide when to download and restart.
+
+Finish or cancel any queued or paused scans, comparisons and file operations first. Updates replace the desktop app only. Your catalogue stays on your Mac. The optional CLI and Codex installation have their own [source installer](docs/Development.md).
+
+[Update privacy, verification and recovery](Updates/README.md) · [Report a security concern privately](SECURITY.md)
 
 ![Comparing two scans in an isolated demonstration folder](docs/changes.png)
 

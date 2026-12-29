@@ -1,7 +1,7 @@
 {
   "name": "canopy-disk-space",
   "productName": "Canopy 2",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Local Mac storage and resource monitor with a Codex MCP",
   "type": "module",
   "main": "dist/main.cjs",

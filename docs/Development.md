@@ -2,6 +2,10 @@
 
 Canopy uses the same local application pattern as Folio. It has its own source tree, bundle ID, user data, database, app icon, CLI and MCP. It never needs a Folio database or an online account.
 
+## Signed desktop updates
+
+See [release verification, signing and rollback](../Updates/README.md). Run `bash Updates/test.sh` after packaging the app.
+
 ## Rebuild on an Apple silicon Mac
 
 Use macOS with Xcode Command Line Tools, a recent Node release with `node:sqlite`, npm and Python 3.11 or later. Development and verification on this Mac used Node 26.10 and Python 3.14. Dependencies are pinned in `package-lock.json`. The release window uses AppKit and the system WebKit framework. The desktop app includes a verified Node runtime. The optional CLI and MCP bridge use the development machine’s Node installation. Building the read-only mount adapter requires the headers included with the Homebrew Node installation. The app is built for Apple silicon and macOS 14 or later for the bundled runtime.

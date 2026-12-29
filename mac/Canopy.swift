@@ -51,6 +51,9 @@ final class Canopy: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigat
     app.delegate = delegate
     withExtendedLifetime(delegate) { app.run() }
   }
+  #if !CANOPY_TEST
+    let appUpdates = AppUpdates()
+  #endif
   let bridge = Bridge()
   let resourceQueue = DispatchQueue(label: "uk.canopy.resources", qos: .utility)
   var resourcePending = false
@@ -111,6 +114,13 @@ final class Canopy: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigat
     web.underPageBackgroundColor = .windowBackgroundColor
     window.contentView = web
     watchDrives()
+    #if !CANOPY_TEST
+      appUpdates.start { [weak self] in
+        guard let self, let window = self.window else { return false }
+        return self.ready && !self.bridge.busy && !self.reviewingProcess
+          && window.attachedSheet == nil && self.catalogue?.idleForUpdate == true
+      }
+    #endif
     load()
   }
   private func load() {

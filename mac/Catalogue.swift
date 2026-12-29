@@ -33,6 +33,22 @@ final class CatalogueObserver {
     watch(file)
     watch(file + "-wal")
   }
+  // Scanner and comparison jobs can outlive the GUI request that started them.
+  // Missing, busy or unreadable catalogue data postpones the update.
+  var idleForUpdate: Bool {
+    let sql = """
+      SELECT EXISTS(SELECT 1 FROM scans WHERE status IN ('queued','running','paused'))
+        OR EXISTS(SELECT 1 FROM duplicate_checks WHERE status IN ('queued','running','cancelling'))
+        OR EXISTS(SELECT 1 FROM recovery_plans WHERE status IN ('running','restoring'))
+      """
+    var statement: OpaquePointer?
+    guard let db, sqlite3_prepare_v2(db, sql, -1, &statement, nil) == SQLITE_OK else {
+      return false
+    }
+    defer { sqlite3_finalize(statement) }
+    return sqlite3_step(statement) == SQLITE_ROW && sqlite3_column_int(statement, 0) == 0
+  }
+
   private func version() -> Int64? {
     var s: OpaquePointer?
     guard let db, sqlite3_prepare_v2(db, "PRAGMA data_version", -1, &s, nil) == SQLITE_OK else {

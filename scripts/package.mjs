@@ -24,7 +24,7 @@ cmd('/usr/bin/swiftc', [
   '-O',
   '-whole-module-optimization',
   '-target',
-  'arm64-apple-macosx13.0',
+  'arm64-apple-macosx14.0',
   '-import-objc-header',
   'native/stop.h',
   'build/monitor.o',
@@ -52,7 +52,7 @@ const plist = {
   CFBundleDevelopmentRegion: 'en_GB',
   NSPrincipalClass: 'NSApplication',
   LSApplicationCategoryType: 'public.app-category.utilities',
-  LSMinimumSystemVersion: '13.3',
+  LSMinimumSystemVersion: '14.0',
   LSMultipleInstancesProhibited: !test,
   NSAutomaticGraphicsSwitching: true,
   NSRequiresAquaSystemAppearance: false,
@@ -71,6 +71,23 @@ const plist = {
   NSNetworkVolumesUsageDescription: 'Show how space is used on your chosen mounted network drive.',
 }
 cmd('/bin/sh', ['scripts/runtime.sh', root])
+if (!test) {
+  const updater = join(root, 'Helpers/ApplyUpdate')
+  cmd('/usr/bin/swiftc', [
+    '-O',
+    '-whole-module-optimization',
+    '-target',
+    'arm64-apple-macosx14.0',
+    'mac/UpdateProduct.swift',
+    'mac/UpdateRelease.swift',
+    'mac/UpdateStorage.swift',
+    'Updates/InstallCore.swift',
+    'Updates/Installer.swift',
+    '-o',
+    updater,
+  ])
+  cmd('/usr/bin/codesign', ['--force', '--sign', '-', '--options', 'runtime', '--timestamp=none', updater])
+}
 const info = join(root, 'Info.plist')
 writeFileSync(info, JSON.stringify(plist))
 cmd('/usr/bin/plutil', ['-convert', 'binary1', info])
@@ -88,6 +105,6 @@ const licences = ['lucide-react', 'react', 'react-dom', 'zod', '@modelcontextpro
 )
 writeFileSync(join(resources, 'Licences.txt'), licences.join('\n\n'))
 
-cmd('/usr/bin/codesign', ['--force', '--sign', '-', app])
+cmd('/usr/bin/codesign', ['--force', '--sign', '-', '--options', 'runtime', '--timestamp=none', app])
 cmd('/usr/bin/codesign', ['--verify', '--deep', '--strict', app])
 console.log('Verified ' + app)

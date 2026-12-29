@@ -19,7 +19,7 @@ final class Bridge {
   private let queue = DispatchQueue(label: "uk.canopy.ipc.write")
   private let guarded: Set<String> = [
     "confirmPlan", "restorePlan", "compactIndex", "releaseIndex", "export", "refresh_scan",
-    "start_scan", "control_scan", "set_live_updates", "save_cleanup_plan", "update_scan",
+    "verify_duplicates", "start_scan", "control_scan", "set_live_updates", "save_cleanup_plan", "update_scan",
     "create_cleanup_plan", "cancel_cleanup_plan", "write_review", "save_search",
   ]
   private var updating = false
